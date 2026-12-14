@@ -21,7 +21,6 @@ export class ZContainer extends PIXI.Container {
     landscape;
     currentTransform;
     resizeable = true;
-    name = "";
     _fitToScreen = false;
     emitter;
     originalTextWidth;

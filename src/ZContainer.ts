@@ -51,7 +51,10 @@ export class ZContainer extends PIXI.Container {
     landscape: OrientationData;
     currentTransform: OrientationData;
     resizeable: boolean = true;
-    name: string = "";
+    // Declared, not initialised: a class field would hide PixiJS v8's name -> label
+    // accessor, leaving label null so getChildByName() (used by ZScroll, ZState,
+    // ZButton and masks) finds nothing.
+    declare name: string;
     _fitToScreen: boolean = false;
     emitter: Emitter | undefined;
     originalTextWidth?: number;

@@ -293,7 +293,13 @@ export class ZScroll extends ZContainer {
     applyTransform() {
         super.applyTransform();
         if (this.scrollBar && this.scrollContent) {
-            this.calculateScrollBar();
+            // Children re-apply their own transforms after this one during a resize,
+            // so measure once the whole pass has finished. Measuring now reads the
+            // previous orientation's scrollBar height and clips the list.
+            queueMicrotask(() => {
+                if (this.scrollBar && this.scrollContent)
+                    this.calculateScrollBar();
+            });
         }
     }
 }
